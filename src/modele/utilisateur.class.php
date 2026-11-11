@@ -9,6 +9,7 @@ class Utilisateur {
         private string $prenom,
         private string $email,
         private string $login,
+        private string $password,
         private Role $role
     ) { }
 
@@ -26,6 +27,14 @@ class Utilisateur {
 
     public function getEmail(): string {
         return $this->email;
+    }
+
+    public function getLogin(): string {
+        return $this->login;
+    }
+
+    public function getPassword(): string {
+        return $this->password;
     }
 
     public function getRole(): Role {
