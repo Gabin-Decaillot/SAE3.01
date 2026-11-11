@@ -15,7 +15,7 @@ class Connexion {
         }
     }
     
-    public static function execSQL(string $req, array $params): array {
+    public static function execSQL(string $req, array $params = []): array {
         $res = Connexion::$bd->prepare($req, $params);
         $res->execute();
         return $res->fetchAll();
