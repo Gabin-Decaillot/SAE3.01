@@ -1,22 +1,8 @@
 <?php
-error_reporting(E_ALL); ini_set("display_errors", 1);
-require_once(__DIR__ . "/src/loader/load-env.php");
-?>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil</title>
-</head>
-<body>
-    <h1>COUCOU</h1>
-
-    <h2>Data du .ENV</h2>
-    <p>SBGD = <?= $_ENV["DB_SGBD"] ?></p>
-    <p>NAME = <?= $_ENV["DB_NAME"] ?></p>
-    <p>USER = <?= $_ENV["DB_USER"] ?></p>
-    <p>PASS = <?= $_ENV["DB_PASS"] ?></p>
-</body>
-</html>
+session_start();
+if (isset($_SESSION["isLoggedIn"]) && $_SESSION["isLoggedin"] == true) {
+    header("location: main.php");
+}
+else {
+    header("location: ./controller/login.php");
+}

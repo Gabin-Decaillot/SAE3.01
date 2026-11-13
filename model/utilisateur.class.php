@@ -10,11 +10,16 @@ class Utilisateur {
         private string $email,
         private string $login,
         private string $password,
-        private Role $role
+        private Role $role,
+        private bool $actif
     ) { }
 
     public function getId(): int {
         return $this->id;
+    }
+
+    public function setId(int $val): void {
+        $this->id = $val;
     }
 
     public function getNom(): string {
@@ -39,5 +44,9 @@ class Utilisateur {
 
     public function getRole(): Role {
         return $this->role;
+    }
+
+    public function getActif(): bool {
+        return $this->actif;
     }
 }

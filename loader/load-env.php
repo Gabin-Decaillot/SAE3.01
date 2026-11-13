@@ -1,6 +1,6 @@
 <?php
 
-$envPath = __DIR__ . "/../../.env";
+$envPath = __DIR__ . "/../.env";
 
 if(file_exists($envPath)) {
     $envData = file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
