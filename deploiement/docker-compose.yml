@@ -1,0 +1,61 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploiement/Dockerfile
+    container_name: drone_web
+    ports:
+      - "8080:80"
+    env_file:
+      - ../.env
+    volumes:
+      - ..:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - drone_net
+    restart: unless-stopped
+
+  db:
+    image: mariadb:10.11
+    container_name: drone_db
+    env_file:
+      - ../.env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ../sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - drone_net
+    restart: unless-stopped
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: drone_pma
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    networks:
+      - drone_net
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+
+networks:
+  drone_net:
+    driver: bridge
