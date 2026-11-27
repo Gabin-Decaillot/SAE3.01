@@ -49,4 +49,17 @@ class Utilisateur {
     public function getActif(): bool {
         return $this->actif;
     }
+
+    public function toArray(): array {
+        return [
+            "id_utilisateur" => $this->getId(),
+            "nom" => $this->getNom(),
+            "prenom" => $this->getPrenom(),
+            "email" => $this->getEmail(),
+            "login" => $this->getLogin(),
+            "password_hash" => $this->getPassword(),
+            "code_role" => $this->getRole(),
+            "actif" => $this->getActif(),
+        ];
+    }
 }

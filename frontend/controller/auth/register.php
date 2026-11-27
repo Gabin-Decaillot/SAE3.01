@@ -34,7 +34,7 @@ if (isset($_POST["submit"])) {
         $_SESSION["token"] = $data["token"];
         $_SESSION["isLoggedIn"] = true;
 
-        header("location: ../" . $user->getRole()->toString() . "/index.php");
+        header("location: ../" . $user->getRole()->value . "/index.php");
         exit();
     }
     catch (RuntimeException $e) {

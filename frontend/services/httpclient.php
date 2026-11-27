@@ -4,16 +4,11 @@ require_once(__DIR__ . "/../loader/load-env.php");
 
 class HttpClient {
     private static ?string $baseUrl = null;
-    private static ?string $token = null;
 
     private static function getBaseUrl(): string {
         if (!self::$baseUrl)
             self::$baseUrl = $_ENV["BASE_URL"];
         return self::$baseUrl;
-    }
-
-    public static function setToken(string $token): void {
-        self::$token = $token;
     }
 
     public static function get(string $path): array {
@@ -24,14 +19,24 @@ class HttpClient {
         return self::request("POST", $path, $body);
     }
 
+    public static function put(string $path, array $body = []): array {
+        return self::request("PUT", $path, $body);
+    }
+
+    public static function delete(string $path, array $body = []): array {
+        var_dump(json_encode($body));
+        return self::request("DELETE", $path, $body);
+    }
+
     private static function request(string $method, string $path, array $body = []): array {
         $ch = curl_init(self::getBaseUrl() . $path);
         var_dump(self::getBaseUrl() . $path);
 
         $headers = [ 'Content-Type: application/json', 'Accept: application/json' ];
+        
+        if(isset($_SESSION["token"]))
+            $headers[] = 'Authorization: ' . $_SESSION["token"];
 
-        if(self::$token)
-            $headers[] = 'Authorization Bearer ' . self::$token;
 
         curl_setopt_array($ch, [
             CURLOPT_CUSTOMREQUEST   => $method,
@@ -48,7 +53,7 @@ class HttpClient {
 
         $data = json_decode($response, true);
 
-        var_dump($data);
+        var_dump("<br>", "DATA", $data, "/DATA");
 
         if ($status >= 400)
             throw new RuntimeException($data['error'] ?? "HTTP $status");
