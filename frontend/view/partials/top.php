@@ -29,6 +29,7 @@ $lien = fn(string $cle, string $href, string $label) =>
                 <p class="m-0 mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted">Administration</p>
                 <?= $lien("users", URL . "/controller/admin/users/index.php", "Utilisateurs") ?>
                 <?= $lien("drones", URL . "/controller/admin/drones/index.php", "Drones") ?>
+                <?= $lien("missions", URL . "/controller/admin/missions/index.php", "Missions") ?>
             <?php else: ?>
                 <p class="m-0 mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted">Espace opérateur</p>
                 <?= $lien("missions", URL . "/controller/op/missions.php", "Missions") ?>
