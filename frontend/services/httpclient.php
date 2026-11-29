@@ -30,8 +30,7 @@ class HttpClient {
 
     private static function request(string $method, string $path, array $body = []): array {
         $ch = curl_init(self::getBaseUrl() . $path);
-        var_dump(self::getBaseUrl() . $path);
-
+        
         $headers = [ 'Content-Type: application/json', 'Accept: application/json' ];
         
         if(isset($_SESSION["token"]))
@@ -53,10 +52,15 @@ class HttpClient {
 
         $data = json_decode($response, true);
 
-        var_dump("<br>", "DATA", $data, "/DATA");
-
-        if ($status >= 400)
-            throw new RuntimeException($data['error'] ?? "HTTP $status");
+        if ($status >= 400) {
+            if (isset($data["noToken"])) {
+                header("location: /");
+                exit();
+            }
+            else {
+                throw new RuntimeException($data['error'] ?? "HTTP $status");
+            }
+        }
 
         return $data;
     }

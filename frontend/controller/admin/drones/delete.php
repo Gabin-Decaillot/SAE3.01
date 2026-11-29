@@ -10,15 +10,8 @@ if (!isset($_GET["id_drone"])) {
 
 require_once("../../../services/httpclient.php");
 
-var_dump($_SESSION["user"]);
-echo "<br>";
-
-$user = $_SESSION["user"];
-
-var_dump(json_encode($user->toArray()));
-
 try {
-    $data = HttpClient::delete("/drones/delete/" . $_GET["id_drone"], ["user" => $user->toArray()]);
+    $data = HttpClient::delete("/drones/delete/" . $_GET["id_drone"]);
 }
 catch (RuntimeException $e) {
     

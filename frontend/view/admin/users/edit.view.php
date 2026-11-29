@@ -18,7 +18,7 @@
     <label for="login">Login</label>
     <input type="text" name="login" id="login" value="<?= isset($user) ? $user["login"] : "" ?>"><br>
     <label for="password">Mot de passe</label>
-    <input type="password" name="password" id="password"><br><br>
+    <input type="password" name="password" id="password"    ><br><br>
     <?= isset($msgRetour) ? $msgRetour : "" ?><br>
     <input type="submit" name="submit" value="Valider">
 </form>

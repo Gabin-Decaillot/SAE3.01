@@ -12,7 +12,7 @@
 
     <a href="./users/index.php">Utilisateur</a><br>
     <a href="./drones/index.php">Drones</a><br>
-    <a href="missions.php">Missions</a><br>
+    <a href="./missions/index.php">Missions</a><br>
     <br><br> 
 
     
