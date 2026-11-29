@@ -31,9 +31,9 @@ Le contenu de la page se place entre les deux `require`.
 | :-- | :-- | :-- |
 | `$user` | `controller/init.php` | Utilisateur connecté (objet `Utilisateur`). Sert au menu et au bloc profil. |
 | `$titre` | la vue | Titre de la page. |
-| `$actif` | la vue | Clé de l'entrée de menu active : `users`, `drones` (admin) ou `missions`, `mesures`, `graphique` (opérateur). Vide : aucune entrée active. |
+| `$actif` | la vue | Clé de l'entrée de menu active : `users`, `drones`, `missions` (admin) ou `missions`, `mesures`, `graphique` (opérateur). Vide : aucune entrée active. |
 
-Le menu affiché dépend de `$user->getRole()` : administrateur (Utilisateurs, Drones) ou opérateur (Missions, Dernières mesures, Graphique). Le logo mène à l'accueil du rôle (`/controller/admin/index.php` ou `/controller/op/index.php`).
+Le menu affiché dépend de `$user->getRole()` : administrateur (Utilisateurs, Drones, Missions) ou opérateur (Missions, Dernières mesures, Graphique). Le logo mène à l'accueil du rôle (`/controller/admin/index.php` ou `/controller/op/index.php`).
 
 Les liens et le CSS passent par la constante `URL` définie dans `config/config.php`, et les `require` par `PATH`.
 
