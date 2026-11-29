@@ -24,13 +24,11 @@ class HttpClient {
     }
 
     public static function delete(string $path, array $body = []): array {
-        var_dump(json_encode($body));
         return self::request("DELETE", $path, $body);
     }
 
     private static function request(string $method, string $path, array $body = []): array {
         $ch = curl_init(self::getBaseUrl() . $path);
-        var_dump(self::getBaseUrl() . $path);
 
         $headers = [ 'Content-Type: application/json', 'Accept: application/json' ];
         
@@ -52,8 +50,6 @@ class HttpClient {
         curl_close($ch);
 
         $data = json_decode($response, true);
-
-        var_dump("<br>", "DATA", $data, "/DATA");
 
         if ($status >= 400)
             throw new RuntimeException($data['error'] ?? "HTTP $status");
