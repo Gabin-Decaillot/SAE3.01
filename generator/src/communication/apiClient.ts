@@ -11,8 +11,8 @@ async function login(): Promise<void> {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                username: process.env.USERNAME,
-                password: process.env.PASSWORD
+                username: process.env.GENERATOR_USERNAME,
+                password: process.env.GENERATOR_PASSWORD
             })
         }
     );

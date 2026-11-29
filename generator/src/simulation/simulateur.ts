@@ -9,7 +9,7 @@ function sleep(ms: number): Promise<void> {
     return new Promise(r => setTimeout(r, ms));
 }
 
-export async function demarrerSimulation(): Promise<void> {
+export async function demarrerSimulation(id_mission: number): Promise<void> {
     const startTime = Date.now();
     const sequence = new Sequence();
 
@@ -45,13 +45,13 @@ export async function demarrerSimulation(): Promise<void> {
         }
 
         if (tempsEcoule >= prochaineTransmiBME && queueBME.length > 0) {
-            const prelev = creerLot<BME280Valeurs>(Number(process.env.ID_MISSION), "BME280", queueBME);
+            const prelev = creerLot<BME280Valeurs>(Number(id_mission), "BME280", queueBME);
             await envoyerPrelevement(prelev);
             prochaineTransmiBME += Number(process.env.PERIODE_TRANSMISSION_BME);
         }
 
         if (tempsEcoule >= prochaineTransmiMPU && queueMPU.length > 0) {
-            const prelev = creerLot<MPU6050Valeurs>(Number(process.env.ID_MISSION), "MPU6050", queueMPU);
+            const prelev = creerLot<MPU6050Valeurs>(Number(id_mission), "MPU6050", queueMPU);
             await envoyerPrelevement(prelev);
             prochaineTransmiMPU += Number(process.env.PERIODE_TRANSMISSION_MPU);
         }
@@ -60,10 +60,10 @@ export async function demarrerSimulation(): Promise<void> {
     }
 
     if (queueBME.length > 0) {
-        await envoyerPrelevement(creerLot(Number(process.env.ID_MISSION), "BME280", queueBME));
+        await envoyerPrelevement(creerLot(Number(id_mission), "BME280", queueBME));
     }
     if (queueMPU.length > 0) {
-        await envoyerPrelevement(creerLot(Number(process.env.ID_MISSION), "MPU6050", queueMPU));
+        await envoyerPrelevement(creerLot(Number(id_mission), "MPU6050", queueMPU));
     }
 
     console.log("========== FIN DE LA SIMULATION ==========");
