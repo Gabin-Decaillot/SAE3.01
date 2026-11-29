@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@source "../view";
+
+@theme {
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --color-accent: #87513E;
+    --color-accent-dark: #5E3628;
+    --color-accent-soft: #F6EEE9;
+    --color-page: #FAFAF9;
+    --color-ink: #1C1917;
+    --color-muted: #57534E;
+    --color-line: #D6D3D1;
+}
