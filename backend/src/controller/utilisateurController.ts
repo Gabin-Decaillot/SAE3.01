@@ -3,6 +3,11 @@ import { UtilisateurDAO } from '../dao/utilisateurDAO';
 import { Utilisateur } from '../interface/utilisateur';
 
 export class UtilisateurController {
+    public static async all(req: Request, res: Response) {
+        const users: Utilisateur[] = await UtilisateurDAO.getAll();
+        res.json(users);
+    }
+
     public static async getById(req: Request, res: Response) {
         const id = Number(req.params.id);
 
@@ -17,5 +22,11 @@ export class UtilisateurController {
         }
 
         res.json(utilisateur);
+    }
+
+    public static async delete(req: Request, res: Response) {
+        const id = req.params.id as string;
+        await UtilisateurDAO.delete(id);
+        res.status(200).json({ message: "Utilisateur supprimé avec succès." });
     }
 }

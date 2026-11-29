@@ -51,8 +51,15 @@ class HttpClient {
 
         $data = json_decode($response, true);
 
-        if ($status >= 400)
-            throw new RuntimeException($data['error'] ?? "HTTP $status");
+        if ($status >= 400) {
+            if (isset($data["noToken"])) {
+                header("location: /");
+                exit();
+            }
+            else {
+                throw new RuntimeException($data['error'] ?? "HTTP $status");
+            }
+        }
 
         return $data;
     }

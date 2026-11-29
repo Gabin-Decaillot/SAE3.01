@@ -28,8 +28,7 @@ if (isset($_POST["submit"])) {
     $body = [
         "nom" => $_POST["nom"],
         "modele" => $_POST["modele"],
-        "description" => $_POST["description"],
-        "user" => $_SESSION["user"]->toArray()
+        "description" => $_POST["description"]
     ];
 
     try {
