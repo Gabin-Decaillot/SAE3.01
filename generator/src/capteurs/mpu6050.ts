@@ -65,8 +65,8 @@ export function simulerMPU6050(phase: PhaseVol): MPU6050Valeurs {
         accelerationY: Number(ajouterBruit(accelerationY, 0.15).toFixed(3)),
         accelerationZ: Number(ajouterBruit(accelerationZ, 0.15).toFixed(3)),
 
-        gyroX: Number(ajouterBruit(gyroX, 0.5).toFixed(3)), 
-        gyroY: Number(ajouterBruit(gyroY, 0.5).toFixed(3)), 
-        gyroZ: Number(ajouterBruit(gyroZ, 0.5).toFixed(3)), 
+        gyroX: Math.abs(Number(ajouterBruit(gyroX, 0.5).toFixed(3))),
+        gyroY: Math.abs(Number(ajouterBruit(gyroY, 0.5).toFixed(3))),
+        gyroZ: Math.abs(Number(ajouterBruit(gyroZ, 0.5).toFixed(3))),
     }
 }

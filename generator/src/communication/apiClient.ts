@@ -1,6 +1,7 @@
 import { LotMesures } from "./formateur";
 
 let token: string | null = null;
+let sessionId: number | null = null;
 
 async function login(): Promise<void> {
     const response = await fetch(
@@ -12,7 +13,8 @@ async function login(): Promise<void> {
             },
             body: JSON.stringify({
                 username: process.env.GENERATOR_USERNAME,
-                password: process.env.GENERATOR_PASSWORD
+                password: process.env.GENERATOR_PASSWORD,
+                id_mission: process.env.ID_MISSION
             })
         }
     );
@@ -21,13 +23,14 @@ async function login(): Promise<void> {
         throw new Error("Echec de connexion : " + response.status);
     }
 
-    const data = await response.json() as { token: string };
+    const data = await response.json() as { token: string, session_id: number };
 
     if (!data.token) {
         throw new Error("L'API n'a pas envoyé de token.");
     }
 
     token = data.token;
+    sessionId = data.session_id;
 }
 
 export async function envoyerPrelevement<T>(lot: LotMesures<T>): Promise<void> {
@@ -45,7 +48,7 @@ export async function envoyerPrelevement<T>(lot: LotMesures<T>): Promise<void> {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-            body: JSON.stringify(lot)
+            body: JSON.stringify({ lot: lot, session_id: sessionId })
         }
     );
 

@@ -9,7 +9,7 @@ async function main(): Promise<void> {
     //     process.exitCode = 1;
     // }
 
-    await demarrerSimulation(3);
+    await demarrerSimulation();
 }
 
 main();
