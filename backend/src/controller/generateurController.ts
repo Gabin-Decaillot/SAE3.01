@@ -2,12 +2,13 @@ import { Request, Response } from "express";
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { GenerateurDAO } from "../dao/generateurDAO";
+import { SessionGenDAO } from "../dao/sessionGenDAO";
 
 export class GenerateurController {
     public static async login(req: Request, res: Response) {
         console.log(req.body);
 
-        const { username, password } = req.body;
+        const { username, password, id_mission } = req.body;
 
         const gen = await GenerateurDAO.getByLogin(username);
         if (!gen) {
@@ -21,10 +22,15 @@ export class GenerateurController {
             return;
         }
 
-        const token = jwt.sign({ id: gen.id_generateur }, process.env.JWT_SECRET!, {
+        const date = new Date();
+        console.log(date.toISOString(), id_mission, gen.id_generateur);
+
+        const sessionId = await SessionGenDAO.create(date.toISOString(), id_mission, gen.id_generateur);
+
+        const token = jwt.sign({ id: sessionId }, process.env.JWT_SECRET!, {
             expiresIn: "30m"
         });
 
-        return res.json({ token: token });
+        return res.json({ token: token, session_id: sessionId });
     }
 }

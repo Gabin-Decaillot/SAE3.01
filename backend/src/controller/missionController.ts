@@ -1,6 +1,10 @@
 import { Request, Response } from "express";
 import { MissionDAO } from "../dao/missionDAO";
 import { Mission, MissionNom } from "../interface/mission";
+import { PrelevementDAO } from "../dao/prelevementDAO";
+import { GrandeurDAO } from "../dao/grandeurDAO";
+import { Grandeur } from "../interface/grandeur";
+import { MesureDAO } from "../dao/mesureDAO";
 
 export class MissionController {
     public static async all(req: Request, res: Response) {
@@ -64,12 +68,35 @@ export class MissionController {
     }
 
     public static async enregistrerMesure(req: Request, res: Response) {
-        const { id_mission, code_composant, mesures } = req.body;
+        const { lot, session_id } = req.body;
+        const { num_sequence, _, code_composant, mesures } = lot;
 
         // Créer prélev en BDD en récupérant l'ID
         // Pour chaque valeur, créer une mesure en BDD avec id_prelev et l'id de la grandeur
-        console.log(mesures);
-        res.json({});
+
+        console.log(session_id);
+
+
+        const grandeursCode = new Map<string, number>();
+        const grandeurs: Grandeur[] = await GrandeurDAO.getCodes(code_composant);
+
+        for (const g of grandeurs) {
+            grandeursCode.set(g.code_grandeur, g.id_grandeur);
+        }
+
+        const idPrelev = await PrelevementDAO.create(num_sequence, code_composant, session_id);
+        for (const m of mesures) {
+            const instant = m["instant_acquisition"];
+
+            const valeurs = Object.entries(m["valeurs"]);
+
+            for (const v of valeurs) {
+                console.log(Number(v[1]));
+                await MesureDAO.create(Number(v[1]), instant, idPrelev, grandeursCode.get(v[0]) ?? -1);
+            }
+        }
+
+        return res.status(200).json({});
     }
 
     public static async delete(req: Request, res: Response) {
